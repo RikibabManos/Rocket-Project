@@ -5,7 +5,7 @@ A high-fidelity, 6-Degrees-of-Freedom (6-DOF) launch vehicle simulator written a
 
 ## The Core Physics & Mathematical Framework
 
-* **Numerical Integration (RK4):** The Integrator class advances a 14-element state vector $ \mathbf{Y} = [x, y, z, v_x, v_y, v_z, q_x, q_y, q_z, q_w, \omega_x, \omega_y, \omega_z, m] $ using a 4th-Order Runge-Kutta (RK4) scheme with variable-mass burnout handlingy.
+* **Numerical Integration (RK4):** The Integrator class advances a 14-element state vector $\mathbf{Y} = [x, y, z, v_x, v_y, v_z, q_x, q_y, q_z, q_w, \omega_x, \omega_y, \omega_z, m]$ using a 4th-Order Runge-Kutta (RK4) scheme with variable-mass burnout handlingy.
 * **Attitude Kinematics (Quaternions):** Rotational motion is integrated using scalar-last unit quaternions $\mathbf{q} = [q_x, q_y, q_z, q_w]$ to eliminate gimbal lock during vertical ascent, converting vectors between the rocket's Body Frame and the Earth-Centered Inertial (ECI) frame via quaternion conjugation.
 * **Environment & Aerodynamics:** Translational dynamics are solved in the ECI frame using a WGS84 oblate spheroid Earth model, radial inverse-square gravity $\mathbf{g}(\mathbf{r})$, and a multi-layer atmospheric model for air density, pressure, local speed of sound, and Mach number. Drag ($C_D$), normal force gradient ($C_N$), and Center of Pressure ($\text{CoP}$) are evaluated dynamically from wind-tunnel lookup tables via 1D linear and clamped 2D bilinear interpolation.
 
@@ -13,7 +13,7 @@ A high-fidelity, 6-Degrees-of-Freedom (6-DOF) launch vehicle simulator written a
 
 ![Mission Control Telemetry](windshear_stabilisation.gif)
 
-**Control system test:** Ten seconds after launch, the simulation injects a ~206 m/s lateral wind-shear gust ($190\text{ m/s}$ in $Y$ and $-80\text{ m/s}$ in $Z$ for $5\text{ s}$).
+**Control system test:** Ten seconds after launch, the simulation injects a ~206 m/s lateral wind-shear gust ($190\text{ m/s}$ in $X$ and $-80\text{ m/s}$ in $Y$ at $30 \text{ s}$).
 
 The dual-axis PID controller computes pitch and yaw attitude errors in the body frame and commands the engine nozzle to gimbal, generating the restorative torque required to prevent tumbling and keep the ascent vector aligned with the local radial vertical.
 
