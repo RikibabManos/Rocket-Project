@@ -1,0 +1,10 @@
+{
+    "max_cone_diameter": 10.06,
+    "max_rocket_height": 110.6,
+    "max_fuel_tank_height": 32.6,
+    "fuel_tank_elevation": 5.94,
+    "dry_CoG": [41.0, 0.0, 0.0],
+    "initial_aoa": 0.0,
+    "ISP_sea_level": 282.0,
+    "ISP_vacuum": 311.0
+}
