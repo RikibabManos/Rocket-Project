@@ -28,5 +28,4 @@ sim = Figure(
     csv_files = csv_data
 )
 
-sim.save_anim()
 sim.animation()
